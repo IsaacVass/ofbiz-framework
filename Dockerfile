@@ -32,7 +32,10 @@ WORKDIR /builder
 COPY gradle/wrapper/gradle-wrapper.properties gradle/wrapper/
 COPY --chmod=755 gradle/init-gradle-wrapper.sh gradle/
 COPY --chmod=755 gradlew .
-RUN ["gradle/init-gradle-wrapper.sh"]
+# Windows checkouts can preserve CRLF despite the repository's text settings.
+# Normalize the copied shell script so its shebang runs in the Linux build image.
+RUN sed -i 's/\r$//' gradle/init-gradle-wrapper.sh gradlew \
+    && ./gradle/init-gradle-wrapper.sh
 
 # Run gradlew to trigger downloading of the gradle distribution (if needed)
 RUN --mount=type=cache,id=gradle-cache,sharing=locked,target=/root/.gradle \
@@ -93,6 +96,7 @@ RUN echo '${uiLabelMap.CommonJavaVersion}:' "$(java --version | grep Runtime | s
 # Leave executable scripts owned by root and non-writable, addressing sonarcloud rule,
 # https://sonarcloud.io/organizations/apache/rules?open=docker%3AS6504&rule_key=docker%3AS6504
 COPY --chmod=555 docker/docker-entrypoint.sh .
+RUN sed -i 's/\r$//' docker-entrypoint.sh
 
 COPY --chmod=444 docker/disable-component.xslt .
 

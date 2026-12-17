@@ -57,7 +57,7 @@ under the License.
               <#if layoutSettings.suppressTab?? && display.name == layoutSettings.suppressTab>
                 <!-- do not display this component-->
               <#else>
-                <li<#if selected> class="selected"</#if>><a href="${thisURL + externalKeyParam}"<#if uiLabelMap??> title="${uiLabelMap[display.description]}">${uiLabelMap[display.title]}<#else> title="${display.description}">${display.title}</#if></a></li>
+                <li<#if selected> class="selected"</#if>><a href="${thisURL + externalKeyParam}"<#if uiLabelMap??> title="${uiLabelMap[display.description]}"<#else> title="${display.description}"</#if><#if display.title == "..."> aria-label="All applications"</#if>><#if display.title == "..."><svg aria-hidden="true" viewBox="0 0 18 18" width="18" height="18" style="vertical-align:middle"><#list [3,9,15] as y><#list [3,9,15] as x><circle cx="${x}" cy="${y}" r="1.7" fill="currentColor"/></#list></#list></svg><#elseif uiLabelMap??>${uiLabelMap[display.title]}<#else>${display.title}</#if></a></li>
               </#if>
             </#list>
            </ul></li>
@@ -77,7 +77,7 @@ under the License.
               <#if layoutSettings.suppressTab?? && display.name == layoutSettings.suppressTab>
                 <!-- do not display this component-->
               <#else>
-                  <li<#if selected> class="selected"</#if>><a href="${thisURL + externalKeyParam}"<#if uiLabelMap??> title="${uiLabelMap[display.description]}">${uiLabelMap[display.title]}<#else> title="${display.description}">${display.title}</#if></a></li>
+                  <li<#if selected> class="selected"</#if>><a href="${thisURL + externalKeyParam}"<#if uiLabelMap??> title="${uiLabelMap[display.description]}"<#else> title="${display.description}"</#if><#if display.title == "..."> aria-label="All applications"</#if>><#if display.title == "..."><svg aria-hidden="true" viewBox="0 0 18 18" width="18" height="18" style="vertical-align:middle"><#list [3,9,15] as y><#list [3,9,15] as x><circle cx="${x}" cy="${y}" r="1.7" fill="currentColor"/></#list></#list></svg><#elseif uiLabelMap??>${uiLabelMap[display.title]}<#else>${display.title}</#if></a></li>
               </#if>
             </#list>
             </ul>
