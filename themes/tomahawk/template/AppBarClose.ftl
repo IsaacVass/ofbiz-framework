@@ -68,6 +68,7 @@ under the License.
       </#if>
     </#if>
     <#if userLogin??>
+      <li><a href="<@ofbizUrl>/sfa/control/AdminBuilder</@ofbizUrl>" title="Settings">Settings</a></li>
       <li><a class="help-link alert" href="${userDocUri!Static["org.apache.ofbiz.entity.util.EntityUtilProperties"].getPropertyValue("general", "userDocUri", delegator)}<#if helpAnchor??>#${helpAnchor}</#if>" target="help" title="${uiLabelMap.CommonHelp}"></a></li>
       <li><a href="<@ofbizUrl>logout</@ofbizUrl>">${uiLabelMap.CommonLogout}</a></li>
       <li><a href="<@ofbizUrl>ListVisualThemes</@ofbizUrl>">${uiLabelMap.CommonVisualThemes}</a></li>
