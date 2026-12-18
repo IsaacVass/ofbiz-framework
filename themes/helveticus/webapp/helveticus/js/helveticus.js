@@ -49,7 +49,7 @@ function initAppNavOverflow(appNavigation) {
     toggleLink.className = "app-nav-overflow-toggle";
     toggleLink.setAttribute("aria-label", "More navigation items");
     toggleLink.setAttribute("aria-expanded", "false");
-    toggleLink.innerHTML = '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 9l6 6 6-6"/></svg>';
+    toggleLink.innerHTML = '<span>More</span><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 9l6 6 6-6"/></svg>';
 
     const overflowList = document.createElement("ul");
     overflowList.id = "app-nav-overflow-list";
@@ -114,16 +114,30 @@ function initAppNavOverflow(appNavigation) {
     updateOverflow();
 }
 
-document.addEventListener("DOMContentLoaded", function () {
+function placeAppHeaderSwitcher() {
     const appHeaderSwitcher = document.getElementById("app-header-switcher");
     const appNavigation = document.getElementById("app-navigation");
-    if (appHeaderSwitcher && appNavigation) {
-        appNavigation.insertBefore(appHeaderSwitcher, appNavigation.firstChild);
+    if (!appHeaderSwitcher) {
+        return;
     }
 
     if (appNavigation) {
-        initAppNavOverflow(appNavigation);
+        if (appHeaderSwitcher.parentNode !== appNavigation) {
+            appNavigation.insertBefore(appHeaderSwitcher, appNavigation.firstChild);
+        }
+        if (!appNavigation.dataset.overflowInitialized) {
+            appNavigation.dataset.overflowInitialized = "true";
+            initAppNavOverflow(appNavigation);
+        }
+    } else if (document.readyState !== "loading") {
+        appHeaderSwitcher.classList.add("show-top-app-switcher");
     }
+}
+
+placeAppHeaderSwitcher();
+
+document.addEventListener("DOMContentLoaded", function () {
+    placeAppHeaderSwitcher();
 
     const checkboxs = document.querySelectorAll('input[type=checkbox]');
     const radios = document.querySelectorAll('input[type=radio]');
