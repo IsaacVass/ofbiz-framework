@@ -42,10 +42,7 @@ under the License.
     </div>
 <#if userLogin?has_content>
     <#assign alreadySelected = false>
-<div id="main-navigation-bar">
-    <div id="main-nav-bar-left">
-        <div id="company-logo"></div>
-        <#--<a id="homeButton" href="<@ofbizUrl>HomeMenu</@ofbizUrl>"><img id="homeButtonImage" src="/rainbowstone/images/home.svg" alt="Home"></a>-->
+    <#assign selectedAppHtml>
         <ul id="app-bar-list">
             <#if displayApps??>
             <#list displayApps as display>
@@ -116,6 +113,11 @@ under the License.
             </#list>
             </#if>
         </ul>
+    </#assign>
+<div id="main-navigation-bar">
+    <div id="main-nav-bar-left">
+        <div id="company-logo"></div>
+        <#--<a id="homeButton" href="<@ofbizUrl>HomeMenu</@ofbizUrl>"><img id="homeButtonImage" src="/rainbowstone/images/home.svg" alt="Home"></a>-->
         <!-- All applications besides the selected one are placed in the ellipsis drop-down menu. -->
     <div class="container-more-app">
         <#assign moreApp = false>
@@ -146,8 +148,8 @@ under the License.
                     <#if !moreApp>
                     <div id="more-app" <#if !alreadySelected>class="selected"</#if>>
                     <span>
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z" />
+                        <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <#list [6,12,18] as y><#list [6,12,18] as x><circle cx="${x}" cy="${y}" r="1.8"/></#list></#list>
                         </svg>
                     </span>
                     <ul id="more-app-list">
@@ -187,8 +189,8 @@ under the License.
                         <#if !moreApp>
                         <div id="more-app" <#if !alreadySelected>class="selected"</#if>>
                             <span>
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z" />
+                                <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <#list [6,12,18] as y><#list [6,12,18] as x><circle cx="${x}" cy="${y}" r="1.8"/></#list></#list>
                                 </svg>
                             </span>
                             <ul id="more-app-list">
@@ -206,6 +208,7 @@ under the License.
         </div> <!-- more-app -->
         </#if>
     </div>
+    ${selectedAppHtml}
     </div>
         <div id="main-nav-bar-right">
             <#include "component://helveticus/template/includes/Avatar.ftl"/>
