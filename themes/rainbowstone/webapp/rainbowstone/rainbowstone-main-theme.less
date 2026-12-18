@@ -557,7 +557,7 @@ li.line-odd {
   justify-content: space-between;
   font-family: Quicksand, sans-serif;
   background-color: @dark-color-theme;
-  z-index: 5;
+  z-index: 1000;
   height: @app-bar-height;
 }
 
@@ -682,8 +682,17 @@ li.line-odd {
   text-decoration: none;
 }
 
-#more-app:hover #more-app-list {
+#more-app:hover #more-app-list,
+#more-app:has(:focus-visible) #more-app-list {
   display: block;
+}
+
+.more-app-toggle {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
 #more-app.selected {
@@ -693,10 +702,16 @@ li.line-odd {
 #more-app-list {
   display: none;
   position: absolute;
-  top: @app-bar-height;
+  top: 100%;
   left: -20px;
-  background-color: @dark-color-theme;
-  z-index: 10;
+  background: @dark-color-theme;
+  opacity: 1;
+  isolation: isolate;
+  z-index: 1002;
+  min-width: 200px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   border: solid 4px @main-color-theme;
   border-top-width: @color-line-height;
   border-bottom-left-radius: 4px;
@@ -2022,3 +2037,5 @@ input[type="button"] {
   height: @footer-height + 10px;
   width: 100%;
 }
+
+#company-logo.has-app-logo { background-size: contain; min-width: 180px; }

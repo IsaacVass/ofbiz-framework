@@ -41,6 +41,24 @@ under the License.
         </a>
     </div>
 <#if userLogin?has_content>
+    <#assign appLogoMap = {
+        "/accounting": "accounting",
+        "/ar": "ar",
+        "/ap": "ap",
+        "/ofbizsetup": "ofbizsetup",
+        "/content": "content",
+        "/humanres": "humanres",
+        "/manufacturing": "manufacturing",
+        "/marketing": "marketing",
+        "/sfa": "sfa",
+        "/ordermgr": "ordermgr",
+        "/partymgr": "partymgr",
+        "/catalog": "catalog",
+        "/facility": "facility",
+        "/workeffort": "workeffort",
+        "/webtools": "webtools"
+    }>
+    <#assign selectedAppLogo = appLogoMap[contextPath]!>
     <#assign appMax = Static["org.apache.ofbiz.base.util.UtilProperties"].getPropertyAsInteger("rainbowstone", "appMax", 8)/>
     <#assign alreadySelected = false>
 <div id="main-navigation-bar">
@@ -166,7 +184,7 @@ under the License.
                         <#if appMax < appCount>
                             <#if !moreApp>
                             <div id="more-app" <#if !alreadySelected>class="selected"</#if>>
-                                <span>+</span>
+                                <button type="button" class="more-app-toggle" aria-label="More applications">+</button>
                             <ul id="more-app-list">
                                 <#assign moreApp = true>
                             </#if>
@@ -206,7 +224,7 @@ under the License.
                     <#if appMax < appCount>
                         <#if !moreApp>
                         <div id="more-app">
-                            <span>+</span>
+                            <button type="button" class="more-app-toggle" aria-label="More applications">+</button>
                         <ul id="more-app-list">
                             <#assign moreApp = true>
                         </#if>
@@ -244,7 +262,11 @@ under the License.
         </#if>
     </div>
         <div id="main-nav-bar-right">
-            <div id="company-logo"></div>
+            <#if selectedAppLogo?has_content>
+                <div id="company-logo" class="has-app-logo" style="background-image: url('<@ofbizContentUrl>/rainbowstone/images/app-logos/${selectedAppLogo}.svg</@ofbizContentUrl>');"></div>
+            <#else>
+                <div id="company-logo"></div>
+            </#if>
             <a class="dark-color" title="${uiLabelMap.CommonHelp}" href="${userDocUri!Static["org.apache.ofbiz.entity.util.EntityUtilProperties"].getPropertyValue("general", "userDocUri", delegator)}<#if helpAnchor??>#${helpAnchor}</#if>" target="help">${uiLabelMap.CommonHelp}<img class="appbar-btn-img" id="help-btn" src="/rainbowstone/images/help.svg" alt="Help"></a>
 
             <#include "component://rainbowstone/template/includes/Avatar.ftl"/>
