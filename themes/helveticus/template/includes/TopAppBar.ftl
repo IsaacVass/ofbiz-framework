@@ -42,6 +42,24 @@ under the License.
     </div>
 <#if userLogin?has_content>
     <#assign alreadySelected = false>
+    <#assign appLogoMap = {
+        "/accounting": "accounting",
+        "/ar": "ar",
+        "/ap": "ap",
+        "/ofbizsetup": "ofbizsetup",
+        "/content": "content",
+        "/humanres": "humanres",
+        "/manufacturing": "manufacturing",
+        "/marketing": "marketing",
+        "/sfa": "sfa",
+        "/ordermgr": "ordermgr",
+        "/partymgr": "partymgr",
+        "/catalog": "catalog",
+        "/facility": "facility",
+        "/workeffort": "workeffort",
+        "/webtools": "webtools"
+    }>
+    <#assign selectedAppLogo = appLogoMap[contextPath]!>
     <#assign selectedAppHtml>
         <ul id="app-bar-list">
             <#if displayApps??>
@@ -71,7 +89,7 @@ under the License.
                         <li class="app-btn selected">
                             <div id="app-selected">
                                 <#assign alreadySelected = true>
-                                <a href="${thisURL}${StringUtil.wrapString(externalKeyParam)}"<#if uiLabelMap?exists> title="${uiLabelMap[display.description]}">${uiLabelMap[display.title]}<#else> title="${display.description}">${display.title}</#if></a>
+                                <span class="app-selected-title"<#if uiLabelMap?exists> title="${uiLabelMap[display.description]}">${uiLabelMap[display.title]}<#else> title="${display.description}">${display.title}</#if></span>
                             </div>
                         </li>
                     </#if>
@@ -105,7 +123,7 @@ under the License.
                         <li class="app-btn selected">
                             <div id="app-selected">
                                 <#assign alreadySelected = true>
-                                <a href="${thisURL}${StringUtil.wrapString(externalKeyParam)}"<#if uiLabelMap?exists> title="${uiLabelMap[display.description]}">${uiLabelMap[display.title]}<#else> title="${display.description}">${display.title}</#if></a>
+                                <span class="app-selected-title"<#if uiLabelMap?exists> title="${uiLabelMap[display.description]}">${uiLabelMap[display.title]}<#else> title="${display.description}">${display.title}</#if></span>
                             </div>
                         </li>
                     </#if>
@@ -116,7 +134,11 @@ under the License.
     </#assign>
 <div id="main-navigation-bar">
     <div id="main-nav-bar-left">
-        <div id="company-logo"></div>
+        <#if selectedAppLogo?has_content>
+            <div id="company-logo" class="has-app-logo" style="background-image: url('<@ofbizContentUrl>/helveticus/images/app-logos/${selectedAppLogo}.svg</@ofbizContentUrl>');"></div>
+        <#else>
+            <div id="company-logo"></div>
+        </#if>
         <#--<a id="homeButton" href="<@ofbizUrl>HomeMenu</@ofbizUrl>"><img id="homeButtonImage" src="/rainbowstone/images/home.svg" alt="Home"></a>-->
         <!-- All applications besides the selected one are placed in the waffle drop-down menu. -->
     <div id="app-header-switcher">

@@ -53,6 +53,7 @@
 
 html {
     font-size: 10px;
+    overflow-x: auto;
 }
 
 body {
@@ -60,6 +61,7 @@ body {
     font-weight: 400;
     font-size: 1.2rem;
     background: @grey-lighter;
+    overflow-x: auto;
 }
 
 ul li {
@@ -332,6 +334,8 @@ a.buttontext {
 
 /*** HEADER STYLE ***/
 #main-navigation-bar {
+    position: sticky;
+    left: 0;
     width: 100%;
     display: flex;
     align-items: center;
@@ -346,14 +350,25 @@ a.buttontext {
         padding-left: 1rem;
 
         #company-logo {
-            background: url("images/ofbiz_logo_white.svg") no-repeat center center / cover;
+            background-image: url("images/ofbiz_logo_white.svg");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
             min-height: 50px;
             min-width: 50px;
             margin: 0.7rem 3rem 0.7rem 0;
             @media screen and (min-width: 1232px) {
                 min-height: 50px;
                 min-width: 129px;
-                background: url("images/ofbiz_logo_white.svg") no-repeat center center / cover;
+            }
+
+            &.has-app-logo {
+                min-width: 150px;
+                background-position: left center;
+                background-size: contain;
+                @media screen and (min-width: 1232px) {
+                    min-width: 170px;
+                }
             }
         }
 
@@ -388,8 +403,9 @@ a.buttontext {
                     }
 
                     #app-selected {
-                        a {
-                            color: @font-color-for-main
+                        a, .app-selected-title {
+                            color: @font-color-for-main;
+                            cursor: default;
                         }
                     }
                 }
@@ -554,6 +570,8 @@ a.buttontext {
 }
 
 #app-navigation {
+    position: sticky;
+    left: 0;
     width: 100%;
     background-color: white;
     box-shadow: 0 0 15px 0 @shadow-color;
@@ -658,17 +676,15 @@ a.buttontext {
                     background-color: transparent;
                 }
 
-                #app-selected a {
+                #app-selected a,
+                #app-selected .app-selected-title {
                     color: @font-color-for-main;
                     font-size: 2.0rem;
                     font-weight: 700;
                     letter-spacing: -0.01em;
                     padding: 0.2rem 0.4rem;
                     white-space: nowrap;
-
-                    &:hover {
-                        color: @main-color-theme;
-                    }
+                    cursor: default;
                 }
             }
         }
@@ -869,7 +885,8 @@ a.buttontext {
     border-radius: 0.5rem;
     box-shadow: 0 0 15px 0 @shadow-color;
     margin-bottom: 2rem;
-    overflow: auto;
+    overflow: visible;
+    display: flow-root;
 
     .screenlet-title-bar {
         position: relative;
