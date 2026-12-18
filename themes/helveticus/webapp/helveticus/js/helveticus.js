@@ -34,7 +34,97 @@ function selectOrgaOK(orgaName) {
     currentModal.style.visibility = "hidden";
 }
 
+function initAppNavOverflow(appNavigation) {
+    const menuList = appNavigation.querySelector(":scope > ul > li > ul") || appNavigation.querySelector(":scope > ul");
+    if (!menuList) {
+        return;
+    }
+
+    const overflowItem = document.createElement("li");
+    overflowItem.id = "app-nav-overflow";
+    overflowItem.style.display = "none";
+
+    const toggleLink = document.createElement("a");
+    toggleLink.href = "javascript:void(0);";
+    toggleLink.className = "app-nav-overflow-toggle";
+    toggleLink.setAttribute("aria-label", "More navigation items");
+    toggleLink.setAttribute("aria-expanded", "false");
+    toggleLink.innerHTML = '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 9l6 6 6-6"/></svg>';
+
+    const overflowList = document.createElement("ul");
+    overflowList.id = "app-nav-overflow-list";
+
+    overflowItem.appendChild(toggleLink);
+    overflowItem.appendChild(overflowList);
+    menuList.appendChild(overflowItem);
+
+    function updateOverflow() {
+        while (overflowList.firstChild) {
+            menuList.insertBefore(overflowList.firstChild, overflowItem);
+        }
+        overflowItem.style.display = "none";
+        overflowItem.classList.remove("has-selected", "open");
+        toggleLink.setAttribute("aria-expanded", "false");
+
+        if (menuList.scrollWidth <= menuList.clientWidth + 1) {
+            return;
+        }
+
+        overflowItem.style.display = "block";
+        while (menuList.scrollWidth > menuList.clientWidth + 1) {
+            const candidate = overflowItem.previousElementSibling;
+            if (!candidate) {
+                break;
+            }
+            overflowList.insertBefore(candidate, overflowList.firstChild);
+        }
+
+        if (overflowList.children.length === 0) {
+            overflowItem.style.display = "none";
+            return;
+        }
+
+        if (overflowList.querySelector("li.selected")) {
+            overflowItem.classList.add("has-selected");
+        }
+    }
+
+    toggleLink.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        const isOpen = overflowItem.classList.toggle("open");
+        toggleLink.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!overflowItem.contains(event.target)) {
+            overflowItem.classList.remove("open");
+            toggleLink.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    let resizeFrame = null;
+    window.addEventListener("resize", function () {
+        if (resizeFrame) {
+            cancelAnimationFrame(resizeFrame);
+        }
+        resizeFrame = requestAnimationFrame(updateOverflow);
+    });
+
+    updateOverflow();
+}
+
 document.addEventListener("DOMContentLoaded", function () {
+    const appHeaderSwitcher = document.getElementById("app-header-switcher");
+    const appNavigation = document.getElementById("app-navigation");
+    if (appHeaderSwitcher && appNavigation) {
+        appNavigation.insertBefore(appHeaderSwitcher, appNavigation.firstChild);
+    }
+
+    if (appNavigation) {
+        initAppNavOverflow(appNavigation);
+    }
+
     const checkboxs = document.querySelectorAll('input[type=checkbox]');
     const radios = document.querySelectorAll('input[type=radio]');
     const lefts = document.querySelectorAll('.lefthalf');

@@ -118,7 +118,8 @@ under the License.
     <div id="main-nav-bar-left">
         <div id="company-logo"></div>
         <#--<a id="homeButton" href="<@ofbizUrl>HomeMenu</@ofbizUrl>"><img id="homeButtonImage" src="/rainbowstone/images/home.svg" alt="Home"></a>-->
-        <!-- All applications besides the selected one are placed in the ellipsis drop-down menu. -->
+        <!-- All applications besides the selected one are placed in the waffle drop-down menu. -->
+    <div id="app-header-switcher">
     <div class="container-more-app">
         <#assign moreApp = false>
         <#if displayApps??>
@@ -209,6 +210,7 @@ under the License.
         </#if>
     </div>
     ${selectedAppHtml}
+    </div>
     </div>
         <div id="main-nav-bar-right">
             <#include "component://helveticus/template/includes/Avatar.ftl"/>

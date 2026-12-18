@@ -357,6 +357,11 @@ a.buttontext {
             }
         }
 
+        #app-header-switcher {
+            display: flex;
+            align-items: end;
+        }
+
         #app-bar-list, .app-bar-list {
             display: flex;
             column-gap: 0.5rem;
@@ -548,16 +553,141 @@ a.buttontext {
     width: 100%;
     background-color: white;
     box-shadow: 0 0 15px 0 @shadow-color;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
 
     h2 {
         display: none;
     }
 
-    ul {
+    #app-header-switcher {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        padding: 0.6rem 1.4rem 0.6rem 1.2rem;
+        margin-right: 0.6rem;
+        border-right: 1px solid rgba(0, 0, 0, 0.12);
+
+        .container-more-app {
+            display: flex;
+            align-items: center;
+
+            #more-app {
+                position: relative;
+                display: flex;
+                align-items: center;
+                height: auto;
+                margin-left: 0;
+                color: @font-color-for-main;
+
+                span {
+                    width: 2.2rem;
+                    height: 2.2rem;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 0.35rem;
+                    border-radius: 0.4rem;
+                    color: @font-color-for-main;
+                    opacity: 0.85;
+                    transition: @transition;
+                }
+
+                &:hover span {
+                    opacity: 1;
+                    cursor: pointer;
+                    background-color: @light-color-theme;
+                    color: @main-color-theme;
+                }
+
+                &:hover #more-app-list {
+                    display: block;
+                }
+            }
+
+            #more-app-list {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                z-index: 100;
+                background-color: white;
+                border-radius: 4px;
+                padding: 0.5rem 1.5rem;
+                box-shadow: 0 4px 20px 0 @shadow-color;
+                min-width: 180px;
+
+                li {
+                    display: block;
+                    margin: 0.6rem 0;
+
+                    a {
+                        display: block;
+                        padding: 0.3rem 0.5rem;
+                        color: @font-color-for-main;
+                        font-size: 1.3rem;
+                        font-weight: 500;
+                        white-space: nowrap;
+
+                        &:hover {
+                            color: @main-color-theme;
+                            background-color: transparent;
+                        }
+                    }
+                }
+            }
+        }
+
+        #app-bar-list {
+            display: flex;
+            align-items: center;
+            padding: 0;
+            margin-left: 0.6rem;
+
+            .app-btn {
+                opacity: 1;
+                padding: 0;
+                background-color: transparent;
+
+                &.selected, &.selected:hover {
+                    background-color: transparent;
+                }
+
+                #app-selected a {
+                    color: @font-color-for-main;
+                    font-size: 1.8rem;
+                    font-weight: 700;
+                    letter-spacing: -0.01em;
+                    padding: 0.2rem 0.4rem;
+                    white-space: nowrap;
+
+                    &:hover {
+                        color: @main-color-theme;
+                    }
+                }
+            }
+        }
+    }
+
+    > ul {
+        flex: 1;
+        min-width: 0;
         display: flex;
         align-items: center;
         column-gap: 0.5rem;
         padding: 1rem;
+
+        > li {
+            flex: 1;
+            min-width: 0;
+        }
+
+        ul {
+            display: flex;
+            align-items: center;
+            column-gap: 0.5rem;
+        }
 
         li {
             li {
@@ -576,7 +706,81 @@ a.buttontext {
                     font-weight: 600;
                     font-size: 1.2rem;
                     display: block;
+                    white-space: nowrap;
                     transition: @transition;
+                }
+            }
+
+            li#app-nav-overflow {
+                position: relative;
+                flex-shrink: 0;
+
+                &.has-selected > a.app-nav-overflow-toggle,
+                &.open > a.app-nav-overflow-toggle,
+                &:hover > a.app-nav-overflow-toggle {
+                    background-color: @light-color-theme;
+                    border-radius: 0.5rem;
+                    color: @main-color-theme;
+                }
+
+                > a.app-nav-overflow-toggle {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 0.45rem 0.7rem;
+                    cursor: pointer;
+
+                    svg {
+                        width: 1.6rem;
+                        height: 1.6rem;
+                        display: block;
+                    }
+                }
+
+                &:hover > #app-nav-overflow-list,
+                &.open > #app-nav-overflow-list {
+                    display: block;
+                }
+
+                #app-nav-overflow-list {
+                    display: none;
+                    position: absolute;
+                    top: 100%;
+                    right: 0;
+                    z-index: 100;
+                    background-color: white;
+                    border-radius: 4px;
+                    padding: 0.5rem 0.8rem;
+                    box-shadow: 0 4px 20px 0 @shadow-color;
+                    min-width: 170px;
+                    flex-direction: column;
+                    align-items: stretch;
+
+                    li {
+                        display: block;
+                        margin: 0.25rem 0;
+
+                        a {
+                            display: block;
+                            padding: 0.45rem 0.8rem;
+                            color: @dark-color-theme;
+                            font-size: 1.2rem;
+                            font-weight: 600;
+                            white-space: nowrap;
+                            border-radius: 0.4rem;
+                            background-color: transparent;
+
+                            &:hover {
+                                background-color: @light-color-theme;
+                                color: @main-color-theme;
+                            }
+                        }
+
+                        &.selected a {
+                            background-color: @light-color-theme;
+                            color: @main-color-theme;
+                        }
+                    }
                 }
             }
         }
