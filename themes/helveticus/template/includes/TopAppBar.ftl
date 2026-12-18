@@ -41,15 +41,12 @@ under the License.
         </a>
     </div>
 <#if userLogin?has_content>
-    <#assign appMax = Static["org.apache.ofbiz.base.util.UtilProperties"].getPropertyAsInteger("rainbowstone", "appMax", 8)/>
     <#assign alreadySelected = false>
 <div id="main-navigation-bar">
     <div id="main-nav-bar-left">
         <div id="company-logo"></div>
         <#--<a id="homeButton" href="<@ofbizUrl>HomeMenu</@ofbizUrl>"><img id="homeButtonImage" src="/rainbowstone/images/home.svg" alt="Home"></a>-->
         <ul id="app-bar-list">
-            <#assign appCount = 0>
-            <#assign firstApp = true>
             <#if displayApps??>
             <#list displayApps as display>
                 <#assign thisApp = display.getContextRoot()>
@@ -73,22 +70,13 @@ under the License.
                     </#if>
                     <#if layoutSettings.suppressTab?exists && display.name == layoutSettings.suppressTab>
                     <#-- do not display this component-->
-                    <#else>
-                        <#if appCount<=appMax>
-                            <li class="app-btn<#if selected> selected</#if>">
-                                <#if selected>
-                                <div id="app-selected">
-                                    <#assign alreadySelected = true>
-                                </#if>
+                    <#elseif selected>
+                        <li class="app-btn selected">
+                            <div id="app-selected">
+                                <#assign alreadySelected = true>
                                 <a href="${thisURL}${StringUtil.wrapString(externalKeyParam)}"<#if uiLabelMap?exists> title="${uiLabelMap[display.description]}">${uiLabelMap[display.title]}<#else> title="${display.description}">${display.title}</#if></a>
-                                <#if selected>
-                                </div>
-                                </#if>
-                            </li>
-                        <#else>
-                            <#break>
-                        </#if>
-                        <#assign appCount = appCount + 1>
+                            </div>
+                        </li>
                     </#if>
                 </#if>
             </#list>
@@ -114,30 +102,22 @@ under the License.
                     <#if thisApp != "/" && thisApp != "/rest">
                         <#assign thisURL = thisURL + "/control/main">
                     </#if>
-                    <#if appCount<=appMax>
-                        <li class="app-btn<#if selected> selected</#if>">
-                            <#if selected>
+                    <#if layoutSettings.suppressTab?exists && display.name == layoutSettings.suppressTab>
+                    <#-- do not display this component-->
+                    <#elseif selected>
+                        <li class="app-btn selected">
                             <div id="app-selected">
                                 <#assign alreadySelected = true>
-                            </#if>
-                            <a href="${thisURL}${StringUtil.wrapString(externalKeyParam)}"<#if uiLabelMap?exists> title="${uiLabelMap[display.description]}">${uiLabelMap[display.title]}<#else> title="${display.description}">${display.title}</#if></a>
-                            <#if selected>
+                                <a href="${thisURL}${StringUtil.wrapString(externalKeyParam)}"<#if uiLabelMap?exists> title="${uiLabelMap[display.description]}">${uiLabelMap[display.title]}<#else> title="${display.description}">${display.title}</#if></a>
                             </div>
-                            </#if>
                         </li>
-                    <#else>
-                        <#break>
                     </#if>
-                    <#assign appCount = appCount + 1>
                 </#if>
             </#list>
             </#if>
         </ul>
-        <!-- If the number of applications is greater than the maximum number of applications that can be displayed, the rest is put
-        in a drop-down menu. The code is deliberately doubled because otherwise, reading the code during maintenance
-        could be complicated. Correct if ever the performance is affected -->
+        <!-- All applications besides the selected one are placed in the ellipsis drop-down menu. -->
     <div class="container-more-app">
-        <#assign appCount = 0>
         <#assign moreApp = false>
         <#if displayApps??>
         <#list displayApps as display>
@@ -162,26 +142,20 @@ under the License.
                 </#if>
                 <#if layoutSettings.suppressTab?exists && display.name == layoutSettings.suppressTab>
                 <#-- do not display this component-->
-                <#else>
-                    <#if appMax < appCount>
-                        <#if !moreApp>
-                        <div id="more-app" <#if !alreadySelected>class="selected"</#if>>
-                        <span>
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z" />
-                            </svg>
-                        </span>
-                        <ul id="more-app-list">
-                            <#assign moreApp = true>
-                        </#if>
-                        <li class="app-btn-sup<#if selected> selected</#if>">
-                            <a class="more-app-a" href="${thisURL}${StringUtil.wrapString(externalKeyParam)}"<#if uiLabelMap?exists> title="${uiLabelMap[display.description]}">${uiLabelMap[display.title]}<#else> title="${display.description}">${display.title}</#if></a>
-                            <#if selected>
-                                <#assign currentMoreApp = display>
-                            </#if>
-                        </li>
+                <#elseif !selected>
+                    <#if !moreApp>
+                    <div id="more-app" <#if !alreadySelected>class="selected"</#if>>
+                    <span>
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z" />
+                        </svg>
+                    </span>
+                    <ul id="more-app-list">
+                        <#assign moreApp = true>
                     </#if>
-                    <#assign appCount = appCount + 1>
+                    <li class="app-btn-sup">
+                        <a class="more-app-a" href="${thisURL}${StringUtil.wrapString(externalKeyParam)}"<#if uiLabelMap?exists> title="${uiLabelMap[display.description]}">${uiLabelMap[display.title]}<#else> title="${display.description}">${display.title}</#if></a>
+                    </li>
                 </#if>
             </#if>
         </#list>
@@ -207,12 +181,11 @@ under the License.
                     <#if thisApp != "/" && thisApp != "/rest">
                         <#assign thisURL = thisURL + "/control/main">
                     </#if>
-                    <#if thisApp == "/rest">
-                    </#if>
-
-                    <#if appMax < appCount>
+                    <#if layoutSettings.suppressTab?exists && display.name == layoutSettings.suppressTab>
+                    <#-- do not display this component-->
+                    <#elseif !selected>
                         <#if !moreApp>
-                        <div id="more-app">
+                        <div id="more-app" <#if !alreadySelected>class="selected"</#if>>
                             <span>
                                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z" />
@@ -221,36 +194,16 @@ under the License.
                             <ul id="more-app-list">
                             <#assign moreApp = true>
                         </#if>
-                        <li class="app-btn-sup<#if selected> selected</#if>">
+                        <li class="app-btn-sup">
                             <a class="more-app-a" href="${thisURL}${StringUtil.wrapString(externalKeyParam)}"<#if uiLabelMap?exists> title="${uiLabelMap[display.description]}">${uiLabelMap[display.title]}<#else> title="${display.description}">${display.title}</#if></a>
-                            <#if selected>
-                                <#assign currentMoreApp = display>
-                            </#if>
                         </li>
                     </#if>
-                    <#assign appCount = appCount + 1>
                 </#if>
             </#list>
         </#if>
         <#if moreApp>
         </ul> <!-- more-app-list -->
         </div> <!-- more-app -->
-        </#if>
-
-        <#if currentMoreApp?exists>
-        <ul class="app-bar-list more-current-app">
-            <#assign thisApp = currentMoreApp.getContextRoot()>
-            <#assign thisApp = StringUtil.wrapString(thisApp)>
-            <#assign thisURL = thisApp>
-            <#if thisApp != "/" && thisApp != "/rest">
-                <#assign thisURL = thisURL + "/control/main">
-            </#if>
-            <li class="app-btn selected">
-                <div id="app-selected">
-                    <a class="more-app-a" href="${thisURL}${StringUtil.wrapString(externalKeyParam)}"<#if uiLabelMap??> title="${uiLabelMap[currentMoreApp.description]}">${uiLabelMap[currentMoreApp.title]}<#else> title="${currentMoreApp.description}">${currentMoreApp.title}</#if></a>
-                </div>
-            </li>
-        </ul>
         </#if>
     </div>
     </div>
