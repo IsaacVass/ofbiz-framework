@@ -41,3 +41,6 @@ desktop.ini
 *.patch
 node_modules/
 /docs/asciidoc/images/
+
+# Local PostgreSQL container settings
+/docker/postgres.env
