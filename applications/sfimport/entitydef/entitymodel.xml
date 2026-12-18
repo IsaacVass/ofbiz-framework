@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entitymodel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://ofbiz.apache.org/dtds/entitymodel.xsd">
+    <title>Salesforce import</title>
+    <entity entity-name="NwCompany" table-name="nw_company_ofbiz" package-name="org.apache.ofbiz.sfimport" no-auto-stamp="true" never-cache="true">
+        <field name="id" col-name="id" type="id-long"/>
+        <field name="isDeleted" col-name="is_deleted" type="indicator"/>
+        <field name="name" col-name="name" type="long-varchar"/>
+        <field name="createdDate" col-name="created_date" type="date-time"/>
+        <field name="createdById" col-name="created_by_id" type="long-varchar"/>
+        <field name="lastModifiedDate" col-name="last_modified_date" type="date-time"/>
+        <field name="lastModifiedById" col-name="last_modified_by_id" type="long-varchar"/>
+        <field name="systemModstamp" col-name="system_modstamp" type="date-time"/>
+        <field name="lastActivityDate" col-name="last_activity_date" type="date"/>
+        <field name="company" col-name="company" type="long-varchar"/>
+        <field name="billingAddressLine1" col-name="billing_address_line1" type="long-varchar"/>
+        <field name="billingAddressLine2" col-name="billing_address_line2" type="long-varchar"/>
+        <field name="billingAddressLine3" col-name="billing_address_line3" type="long-varchar"/>
+        <field name="billingCity" col-name="billing_city" type="long-varchar"/>
+        <field name="billingPostalCode" col-name="billing_postal_code" type="long-varchar"/>
+        <field name="billingStateProvince" col-name="billing_state_province" type="long-varchar"/>
+        <field name="clientIntakeForm" col-name="client_intake_form" type="long-varchar"/>
+        <field name="contact" col-name="contact" type="long-varchar"/>
+        <field name="currentCohort" col-name="current_cohort" type="long-varchar"/>
+        <field name="dateMarkedForReview" col-name="date_marked_for_review" type="date"/>
+        <field name="description" col-name="description" type="long-varchar"/>
+        <field name="legacy" col-name="legacy" type="indicator"/>
+        <field name="needsReview" col-name="needs_review" type="indicator"/>
+        <field name="notes" col-name="notes" type="very-long"/>
+        <field name="reviewCompleted" col-name="review_completed" type="date"/>
+        <field name="shippingAddressLine1" col-name="shipping_address_line1" type="long-varchar"/>
+        <field name="shippingAddressLine2" col-name="shipping_address_line2" type="long-varchar"/>
+        <field name="shippingAddressLine3" col-name="shipping_address_line3" type="long-varchar"/>
+        <field name="awardingOrganization" col-name="awarding_organization" type="long-varchar"/>
+        <field name="contractAmount" col-name="contract_amount" type="currency-amount"/>
+        <field name="contractEndDate" col-name="contract_end_date" type="date"/>
+        <field name="contractNumber" col-name="contract_number" type="numeric"/>
+        <field name="contractStartDate" col-name="contract_start_date" type="date"/>
+        <field name="contractType" col-name="contract_type" type="long-varchar"/>
+        <field name="fundingAmount" col-name="funding_amount" type="currency-amount"/>
+        <field name="fundingDateReceived" col-name="funding_date_received" type="date"/>
+        <field name="fundingEquityPercentage" col-name="funding_equity_percentage" type="numeric"/>
+        <field name="fundingRoundType" col-name="funding_round_type" type="long-varchar"/>
+        <field name="fundingSourceInvestorName" col-name="funding_source_investor_name" type="long-varchar"/>
+        <field name="internalPOC" col-name="internal_p_o_c" type="long-varchar"/>
+        <field name="isServiceProvider" col-name="is_service_provider" type="indicator"/>
+        <field name="lastEnriched" col-name="last_enriched" type="date-time"/>
+        <field name="lastCohortChangeDate" col-name="last_cohort_change_date" type="date-time"/>
+        <field name="uEI" col-name="u_e_i" type="long-varchar"/>
+        <field name="dUNS" col-name="d_u_n_s" type="numeric"/>
+        <field name="lastStageChangeDate" col-name="last_stage_change_date" type="date-time"/>
+        <field name="lastEngagementDate" col-name="last_engagement_date" type="date-time"/>
+        <field name="discoveryAttemptCount" col-name="discovery_attempt_count" type="numeric"/>
+        <prim-key field="id"/>
+    </entity>
+</entitymodel>
