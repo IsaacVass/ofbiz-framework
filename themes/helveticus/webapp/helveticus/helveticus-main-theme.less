@@ -465,9 +465,9 @@ a.buttontext {
             #more-app-list {
                 display: none;
                 position: absolute;
-                top: @app-bar-height;
-                z-index: 10;
-                background-color: rgba(255, 255, 255, .9);
+                top: 100%;
+                z-index: 1002;
+                background-color: #fff;
                 border-radius: 4px;
                 padding: 0 2rem;
                 box-shadow: 0 0 50px 0 @shadow-color;
@@ -487,7 +487,7 @@ a.buttontext {
                 }
 
                 li.selected {
-                    background-color: rgba(255, 255, 255, .9);
+                    background-color: #fff;
 
                     a {
                         color: @main-color-theme;
@@ -539,9 +539,9 @@ a.buttontext {
                 gap: 1rem;
                 font-size: 1.4rem;
                 position: absolute;
-                top: @app-bar-height;
+                top: 100%;
                 right: 2rem;
-                background-color: rgba(255, 255, 255, .9);
+                background-color: #fff;
                 border-radius: 4px;
                 box-shadow: 0 0 50px 0 @shadow-color;
                 padding: 2rem;
@@ -1922,3 +1922,45 @@ i.hoverTooltip {
         background: url(/images/expand.gif) no-repeat right center;
     }
 }
+#main-navigation-bar {
+    z-index: 1000;
+    overflow: visible;
+}
+
+#more-app-list {
+    background: #fff !important;
+    opacity: 1;
+    isolation: isolate;
+    z-index: 1002;
+}
+
+#company-logo.has-app-logo {
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: left center !important;
+    min-width: 180px;
+}
+
+#company-logo.has-app-logo, #company-logo.has-app-logo img {
+    background: none !important;
+}
+#company-logo.has-app-logo img {
+    display: block;
+    width: 180px;
+    height: 50px;
+    object-fit: contain;
+}
+#app-navigation {
+    z-index: 1000;
+    overflow: visible;
+}
+#app-navigation #more-app-list {
+    background: #fff !important;
+    opacity: 1;
+    z-index: 1002;
+    margin-top: 0;
+}
+
+html { overflow-x: auto; }
+body { overflow-x: auto; }
+.page-container { overflow: visible; }

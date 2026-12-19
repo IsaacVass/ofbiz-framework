@@ -263,7 +263,7 @@ under the License.
     </div>
         <div id="main-nav-bar-right">
             <#if selectedAppLogo?has_content>
-                <div id="company-logo" class="has-app-logo" style="background-image: url('<@ofbizContentUrl>/rainbowstone/images/app-logos/${selectedAppLogo}.svg</@ofbizContentUrl>');"></div>
+                <div id="company-logo" class="has-app-logo"><img src="<@ofbizContentUrl>/rainbowstone/images/app-logos/${selectedAppLogo}.svg</@ofbizContentUrl>" alt="${selectedAppLogo}"></div>
             <#else>
                 <div id="company-logo"></div>
             </#if>
